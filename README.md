@@ -1,131 +1,165 @@
 # 📊 Customer Churn Prediction & Business Intelligence System
 
-This project is an **end-to-end Machine Learning application** that predicts whether a customer is likely to **churn (leave the service)**. It covers the complete ML lifecycle — from data preprocessing and model training to deployment using **Streamlit**.
+**Predicting Customer Churn | Understanding Customer Behaviour | Supporting Retention Decisions**
 
+An end-to-end Machine Learning project designed to predict whether a customer is likely to leave a service based on demographic information, service usage, contract details, and billing behaviour.
 
+The project combines customer data analysis, machine learning, feature scaling, and an interactive Streamlit application to generate churn predictions and support data-driven business decisions.
 
-## 🚀 Project Overview
+## 🚀 Key Features
 
-Customer churn prediction helps businesses identify customers who are at risk of leaving so they can take preventive actions.
+- **Customer Churn Prediction:** Predicts whether a customer is likely to churn or continue using the service.
+- **Churn Probability:** Uses the trained classification model to generate customer churn predictions.
+- **Customer Information Analysis:** Uses demographic, service, contract, and billing-related inputs.
+- **Data Preprocessing:** Handles categorical encoding and feature scaling for machine learning.
+- **Model Comparison:** Evaluates Logistic Regression, Random Forest, and K-Nearest Neighbors.
+- **Interactive Web Application:** Provides a user-friendly Streamlit interface for customer churn prediction.
+- **Business Intelligence:** Demonstrates how predictive analytics can support customer retention strategies.
 
-This system:-
+## 🎯 Project Objectives
 
-* Trains a machine learning model on customer data
-* Saves the trained model and scaler using **joblib**
-* Deploys the model as a **web application** using Streamlit
-* Predicts churn along with probability
+- Analyse customer demographics and subscription information.
+- Understand patterns associated with customer churn.
+- Perform data cleaning and preprocessing.
+- Train and compare multiple classification algorithms.
+- Predict customer churn using a trained machine learning model.
+- Provide churn probability and prediction results through a web application.
 
----
+## 📊 Dataset Description
 
-## 🧠 Machine Learning Details
+**Dataset:** Telco Customer Churn (`raw_telco_churn.csv`)
 
-* **Problem Type:** Binary Classification
-* **Target Variable:** Churn (Yes / No)
-* **Model:** Trained ML classification model (saved as `model.pkl`)
-* **Scaler:** Feature scaling using StandardScaler (`scaler.pkl`)
+The dataset contains **7,043 customer records and 21 columns**.
 
-### 🔢 Input Features (Exact Order Used in Training)
+It includes information about:
 
-1. Tenure (months)
-2. Monthly Charges
-3. Total Charges
-4. Senior Citizen (0 = No, 1 = Yes)
-5. Contract Type
+- Customer demographics – Gender, Senior Citizen, Partner and Dependents.
+- Subscription details – Tenure and Contract Type.
+- Services – Phone Service, Internet Service, Online Security and other additional services.
+- Billing Information – Monthly Charges, Total Charges and Payment Method.
+- Target Variable – Churn (Yes/No).
 
-   * Month-to-month → 0
-   * One year → 1
-   * Two year → 2
-6. Payment Method
+## 🤖 Machine Learning Models
 
-   * Electronic check → 0
-   * Mailed check → 1
-   * Bank transfer → 2
-   * Credit card → 3
+Three classification algorithms were evaluated using Accuracy Score.
 
-⚠️ **Important:** Feature order must exactly match the training data.
+| Model | Accuracy |
+|---|---:|
+| Logistic Regression | **78.54%** |
+| Random Forest | 78.25% |
+| K-Nearest Neighbors | 74.06% |
 
----
+**Final Model:** Logistic Regression
 
-## 📁 Project Structure
+Logistic Regression achieved the highest accuracy among the three evaluated models in the notebook.
 
-```
+The trained model and StandardScaler are saved using Pickle for reuse in the Streamlit application.
+
+## ⚙️ Machine Learning Workflow
+
+1. Data Loading and Understanding
+2. Exploratory Data Analysis
+3. Data Cleaning and Preprocessing
+4. Categorical Feature Encoding
+5. Feature Scaling using StandardScaler
+6. Train-Test Split
+7. Model Training and Comparison
+8. Model Evaluation
+9. Model Saving and Deployment
+
+## 🌐 Streamlit Web Application
+
+The project includes an interactive Streamlit application that allows users to enter customer details and generate churn predictions.
+
+**Application Features:**
+
+- Customer demographic inputs.
+- Subscription and service-related information.
+- Contract and payment method selection.
+- Monthly and total charges.
+- Automatic feature scaling.
+- Churn / No Churn prediction.
+- Prediction result displayed through an interactive interface.
+
+## 🛠️ Tech Stack
+
+- **Programming Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib, Seaborn
+- **Machine Learning:** Scikit-learn
+- **Algorithms:** Logistic Regression, Random Forest, KNN
+- **Feature Scaling:** StandardScaler
+- **Model Persistence:** Pickle
+- **Web Framework:** Streamlit
+- **Development Tools:** Jupyter Notebook, Git, GitHub
+
+## 📂 Project Structure
+
+```text
+customer-churn-prediction-system/
+│
+├── customer churn prediction/
+│   ├── app.py
+│   ├── model.pkl
+│   └── scaler.pkl
+│
 ├── Customer_Churn_Prediction_&_Business_Intelligence_System.ipynb
-├── app.py
-├── model.pkl
-├── scaler.pkl
+├── raw_telco_churn.csv
 ├── README.md
+└── .gitignore
 ```
 
----
+## ⚙️ Installation & Setup
 
-## 🖥️ Streamlit Web App (`app.py`)
-
-The Streamlit app allows users to:
-
-* Enter customer details via sidebar
-* Scale inputs using the trained scaler
-* Predict churn using the saved ML model
-* Display churn probability
-
-### Key Libraries Used
-
-* streamlit
-* numpy
-
----
-
-## ▶️ How to Run the Project
-
-### 1️⃣ Install Dependencies
+**1. Clone the repository**
 
 ```bash
-pip install streamlit numpy scikit-learn joblib
+git clone https://github.com/coder-priyanka01/customer-churn-prediction-system.git
 ```
 
-### 2️⃣ Run Streamlit App
+**2. Navigate to the project directory**
+
+```bash
+cd customer-churn-prediction-system
+```
+
+**3. Install required dependencies**
+
+```bash
+pip install streamlit numpy pandas scikit-learn joblib
+```
+
+**4. Navigate to the application folder**
+
+```bash
+cd "customer churn prediction"
+```
+
+**5. Run the Streamlit application**
 
 ```bash
 streamlit run app.py
 ```
 
-### 3️⃣ Open in Browser
+The application will open in your default web browser.
 
-Streamlit will open automatically or visit:
+## 💡 Business Use Cases
 
-```
-http://localhost:8501
-```
-
----
-
-## 📊 Output
-
-* **Prediction:** Churn / No Churn
-* **Probability:** Likelihood of customer churn
-
----
-
-## 💡 Business Use Case
-
-* Retention strategy planning
-* Customer risk segmentation
-* Revenue loss prevention
-* Decision support system
-
----
-
-## 🛠️ Tools & Technologies
-
-* Python
-* Pandas, NumPy
-* Scikit-learn
-* Joblib
-* Streamlit
-
----
+- Identifying customers who may discontinue a service.
+- Supporting customer retention planning.
+- Understanding customer subscription behaviour.
+- Analysing factors associated with customer churn.
+- Supporting data-driven business decisions.
 
 ## 👩‍💻 Author
 
-**Priyanka**
+**Priyanka Kumari**
 
-Machine Learning & Data Science Project
+Aspiring Data Analyst | Python Developer | Machine Learning Enthusiast
+
+- **GitHub:** [@coder-priyanka01](https://github.com/coder-priyanka01)
+- **Project Repository:** [Customer Churn Prediction System](https://github.com/coder-priyanka01/customer-churn-prediction-system)
+
+---
+
+**Built with Python, Machine Learning & Data Analytics.**
